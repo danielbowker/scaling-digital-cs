@@ -126,9 +126,14 @@ a{color:var(--green2)}
 .dots i{aspect-ratio:1;border-radius:50%;background:var(--track)}
 .dots i.e{background:var(--green2)}.dots i.a{background:#ff6f59}
 .ladder{display:grid;gap:6px;margin-top:10px}
-.rung{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:9px 14px;border-radius:4px;background:var(--panel);border:1px solid var(--line);font-size:14px;border-left:6px solid var(--green2)}
+.rung{display:grid;grid-template-columns:7.5em minmax(0,1fr) 6.5em;align-items:start;gap:12px;padding:9px 14px;border-radius:4px;background:var(--panel);border:1px solid var(--line);font-size:14px;border-left:6px solid var(--green2)}
 .rung.lag{border-left-color:#ff6f59}
 .rung b{font-family:"Inter Tight",sans-serif}
+.rung em{font-style:normal;font-size:13px;color:var(--soft);text-align:right}
+.steps{display:grid;gap:10px;margin-top:10px}
+.step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;font-size:15px}
+.step>span{width:34px;height:34px;border-radius:50%;background:#00463c;color:#e6f5c8;display:grid;place-items:center;font:700 15px/1 "Inter Tight",sans-serif}
+.step b{display:block;font-family:"Inter Tight",sans-serif}
 .scroll{overflow-x:auto;margin-top:12px}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -140,7 +145,7 @@ td:first-child{font-weight:600}
 footer{background:#00463c;color:#d9ead9;font-size:15px}
 footer b{color:#fff}
 @media(max-width:860px){.sys{grid-template-columns:minmax(0,1fr)}.arrow{display:none}.qs{grid-template-columns:repeat(2,minmax(0,1fr))}.opt,.two,.guard{grid-template-columns:minmax(0,1fr)}.diffs{grid-template-columns:minmax(0,1fr)}.src{columns:1}}
-@media(max-width:600px){.qs{grid-template-columns:minmax(0,1fr)}.reports{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.node:nth-child(2)::after{display:none}.bar{grid-template-columns:6.5em minmax(0,1fr) 3.6em;font-size:13px}.cadrow{grid-template-columns:minmax(0,1fr)}.rung{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:8px 6px}.opt{padding-left:58px;grid-template-columns:minmax(0,1fr)}.sthead .chev{display:none}}
+@media(max-width:600px){.qs{grid-template-columns:minmax(0,1fr)}.reports{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.node:nth-child(2)::after{display:none}.bar{grid-template-columns:6.5em minmax(0,1fr) 3.6em;font-size:13px}.cadrow{grid-template-columns:minmax(0,1fr)}.rung{grid-template-columns:minmax(0,1fr)}.rung em{text-align:left}table{font-size:13px}th,td{padding:8px 6px}.opt{padding-left:58px;grid-template-columns:minmax(0,1fr)}.sthead .chev{display:none}}
 </style>
 </head>
 <body>
@@ -324,7 +329,7 @@ footer b{color:#fff}
   <div class="wrap two">
     <div>
       <h2>Contact cadence by persona</h2>
-      <p>I found no published B2B benchmark for contact cadence by persona, so these are only starting points. In Option A, each program's goal shows whether a cadence is working. In Option B, the holdout shows it.</p>
+      <p>The right cadence for each persona depends heavily on your own setup and situation, so these are just examples. In Option A, each program's goal shows whether a cadence is working. In Option B, the holdout shows it.</p>
       <p class="note">A steady rhythm matters too. In MailerLite's 2024 data, irregular senders saw about twice the unsubscribes of steady senders.</p>
     </div>
     <div>
@@ -339,18 +344,30 @@ footer b{color:#fff}
 </section>
 
 <section class="band">
-  <div class="wrap two">
-    <div>
-      <h2>How the holdout in Option B is read</h2>
-      <p>Randomize by account, not by user, because end users at the same customer influence each other. Read the results from fast signals down to slow ones.</p>
-      <p class="note">For scale: with a 30% base rate, spotting a 5-point lift takes about 1,350 accounts per group. Adjusting for each account's past behavior (CUPED) can cut the noise by about half.</p>
-    </div>
-    <div class="ladder">
-      <div class="rung"><b>Guardrails</b><span>Unsubscribes, held sends, tickets · daily</span></div>
-      <div class="rung"><b>Play action</b><span>Did they do the thing? · 1–2 weeks</span></div>
-      <div class="rung"><b>Core usage</b><span>Weekly core actions; tokens with a value signal · weeks</span></div>
-      <div class="rung lag"><b>MAU / MCU</b><span>Per licensed seat, play group vs. holdout · monthly</span></div>
-      <div class="rung lag"><b>Retention</b><span>GRR, NRR, expansion · renewal cycle</span></div>
+  <div class="wrap">
+    <h2>Option B's holdout: how it's picked, and how to read it</h2>
+    <p>A holdout is a small group of customers who don't get the adoption plays. Comparing them with everyone else shows what the plays really add, beyond what would have happened anyway.</p>
+    <div class="two" style="margin-top:20px">
+      <div>
+        <h3>Step 1: pick the holdout</h3>
+        <div class="steps">
+          <div class="step"><span>1</span><div><b>Pick customer accounts at random</b>About 10% of accounts, chosen by chance, not by hand. Pick whole accounts, not single end users, because end users at the same customer talk to each other and would blur the results.</div></div>
+          <div class="step"><span>2</span><div><b>Keep the essentials flowing</b>Holdout accounts still get billing, security and outage messages. They just don't get adoption plays.</div></div>
+          <div class="step"><span>3</span><div><b>Keep the same group for the whole test</b>Swapping accounts in and out midway makes the comparison unfair.</div></div>
+        </div>
+        <p class="note" style="margin-top:12px">For scale: to spot a 5-point lift on a 30% base rate, each group needs about 1,350 accounts. Adjusting for each account's past usage (CUPED) can cut the noise by about half, so smaller groups can work.</p>
+      </div>
+      <div>
+        <h3>Step 2: compare the two groups, fastest signals first</h3>
+        <div class="ladder">
+          <div class="rung"><b>Guardrails</b><span>Are we annoying anyone? Unsubscribes, held sends, new support tickets.</span><em>Daily</em></div>
+          <div class="rung"><b>Play action</b><span>Did end users do what the play asked, such as connecting a connector?</span><em>1–2 weeks</em></div>
+          <div class="rung"><b>Core usage</b><span>Do end users keep using the key features week after week? For AI products: are they finishing real tasks with AI, not just using more tokens?</span><em>A few weeks</em></div>
+          <div class="rung lag"><b>MAU / MCU</b><span>Do more seats stay active, and doing core actions, than in the holdout?</span><em>Monthly</em></div>
+          <div class="rung lag"><b>Retention</b><span>Do these customers renew and grow more than the holdout?</span><em>Renewal cycle</em></div>
+        </div>
+        <div class="legend"><span><i style="background:var(--green2)"></i>Early signs</span><span><i style="background:#ff6f59"></i>Business results</span></div>
+      </div>
     </div>
   </div>
 </section>
