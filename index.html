@@ -9,266 +9,317 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a follow-up options paper for a CS operations leader
-   IDEA a transit line map: crawl, walk, run are stations, with gates between them
-   PICTURE the three-layer system (data, decide, deliver) with a measurement loop, drawn large
-   COLOUR deep green ground for the first screen, white below, lime-white fields, coral for risks
+/* VOICE work: a soft, exploratory options paper for a CS operations leader
+   IDEA a transit line map: crawl, walk, run are stations, each with its own dashboard
+   PICTURE the three-layer system with the open data questions beneath it
+   COLOUR deep green first screen, white below, lime-white fields, coral for drift
    TYPE Inter Tight 700/800 + Inter
-   LAYOUT laptop: title across the top, the system diagram full width beneath; phone: stacked layers */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#14201c,#e8efe9);--soft:light-dark(#4a5a54,#a9b8b1);--line:light-dark(#d5ded9,#2b3a35);--green:#00463c;--green2:light-dark(#0a6b5b,#5fc4ad);--lime:light-dark(#e6f5c8,#1d2b1f);--coral:light-dark(#c4412e,#ff8a77);--panel:light-dark(#f4f8f5,#16221e)}
+   LAYOUT title across the top, system diagram full width; visuals beside short text below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#14201c,#e8efe9);--soft:light-dark(#4a5a54,#a9b8b1);--line:light-dark(#d5ded9,#2b3a35);--green2:light-dark(#0a6b5b,#5fc4ad);--lime:light-dark(#e6f5c8,#1d2b1f);--coral:light-dark(#c4412e,#ff8a77);--panel:light-dark(#f4f8f5,#16221e);--track:light-dark(#e3ebe6,#24332e)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
-h1{font-size:clamp(32px,5vw,50px);font-weight:800;max-width:20ch}
-h2{font-size:clamp(24px,3vw,32px);font-weight:700;max-width:30ch;margin-bottom:12px}
-h3{font-size:19px;font-weight:700;margin-bottom:6px}
-p{margin:0 0 12px;max-width:68ch}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800;max-width:22ch}
+h2{font-size:clamp(24px,3vw,32px);font-weight:700;max-width:32ch;margin-bottom:10px}
+h3{font-size:18px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 10px;max-width:66ch}
 a{color:var(--green2)}
-.band{padding-block:clamp(32px,4.5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(30px,4.5vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
-.hero{background:#00463c;color:#f2f8ef}
-.hero a{color:#e6f5c8}
-.hero .lead{font-size:clamp(17px,1.6vw,20px);max-width:62ch;color:#d9ead9;margin-top:16px}
-.from{font-size:14px;color:#b8d3c4;margin-bottom:18px}
-.sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:34px;position:relative}
-.layer{padding:22px 22px 26px;position:relative}
-.layer:nth-child(1){background:#0b5a4d}
-.layer:nth-child(2){background:#e6f5c8;color:#0d2620}
-.layer:nth-child(3){background:#0b5a4d}
-.layer .tag{font:700 13px/1 "Inter Tight",Inter,sans-serif;display:inline-block;padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.14);margin-bottom:12px}
-.layer:nth-child(2) .tag{background:#00463c;color:#e6f5c8}
-.layer h3{font-size:24px}
-.layer ul{margin:10px 0 0;padding-left:18px;font-size:15px}
-.layer li{margin-bottom:4px}
-.layer .who{margin-top:14px;font-size:14px;opacity:.85;border-top:1px solid rgba(255,255,255,.2);padding-top:10px}
-.layer:nth-child(2) .who{border-top-color:rgba(0,70,60,.25)}
-.arrow{position:absolute;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;background:#ff6f59;color:#fff;display:grid;place-items:center;font:800 18px/1 "Inter Tight",sans-serif;z-index:2}
-.a1{left:calc(33.333% - 17px)}
-.a2{left:calc(66.666% - 17px)}
-.loop{margin-top:0;background:#003a32;padding:14px 22px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:15px}
-.loop b{color:#e6f5c8}
-.loop .pill{background:#ff6f59;color:#fff;border-radius:99px;padding:4px 10px;font-weight:700;font-size:13px}
-.heard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,4vw,56px);align-items:start}
-.heard ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.heard li{background:var(--panel);border:1px solid var(--line);padding:14px 16px;border-radius:6px;font-size:15px}
-.heard li b{display:block;font-family:"Inter Tight",sans-serif;font-size:16px;margin-bottom:2px}
 .tint{background:var(--panel)}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
-.check{list-style:none;padding:0;margin:8px 0 0}
-.check li{padding:8px 0 8px 30px;border-top:1px solid var(--line);position:relative;font-size:15px}
-.check li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--green2)}
-.check.no li::before{background:var(--coral);border-radius:2px}
-.route{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
-.route::before{content:"";position:absolute;left:24px;right:24px;top:22px;height:8px;background:var(--green2);border-radius:4px}
-.stop{position:relative;padding-top:58px}
-.stop .dot{position:absolute;top:8px;left:12px;width:36px;height:36px;border-radius:50%;background:var(--bg);border:8px solid var(--green2)}
-.stop.now .dot{background:#ff6f59;border-color:var(--green2)}
-.stop .stage{font:700 14px/1 "Inter Tight",sans-serif;color:var(--green2)}
-.stop h3{font-size:22px;margin-top:6px}
-.stop .sum{font-size:15px;color:var(--soft);min-height:4.8em}
-.card{border:1px solid var(--line);border-radius:6px;background:var(--bg);margin-top:12px}
-.card dl{margin:0}
-.card div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:10px 14px;border-top:1px solid var(--line);font-size:14.5px}
-.card div:first-child{border-top:0}
-.card dt{font-weight:600;color:var(--soft)}
-.card dd{margin:0}
-.card .gate{background:var(--lime)}
-.card .gate dt{color:var(--ink)}
-.card .risk dd{color:var(--coral)}
-.rec{margin-top:26px;padding:18px 20px;border-left:6px solid #ff6f59;background:var(--bg);border-radius:0 6px 6px 0;max-width:none}
-.rec p{max-width:90ch;margin:0}
-.scroll{overflow-x:auto;margin-top:14px}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-family:"Inter Tight",sans-serif;font-size:14px;border-bottom:2px solid var(--ink)}
-td:first-child{font-weight:600;white-space:nowrap}
 .note{font-size:14px;color:var(--soft)}
+.hero{background:#00463c;color:#f2f8ef}
+.hero .lead{font-size:clamp(17px,1.6vw,19px);max-width:64ch;color:#d9ead9;margin-top:14px}
+.disc{display:flex;gap:12px;align-items:flex-start;background:#003a32;border-left:5px solid #ff6f59;padding:12px 16px;font-size:15px;color:#e6f5c8;margin-bottom:22px;max-width:none}
+.disc b{color:#fff}
+.sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;position:relative}
+.layer{padding:20px 22px 22px;background:#0b5a4d}
+.layer.mid{background:#e6f5c8;color:#0d2620}
+.tag{font:700 13px/1 "Inter Tight",sans-serif;display:inline-block;padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.14);margin-bottom:10px}
+.mid .tag{background:#00463c;color:#e6f5c8}
+.layer h3{font-size:22px}
+.layer p{font-size:15px;margin:6px 0 0}
+.arrow{position:absolute;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;background:#ff6f59;color:#fff;display:grid;place-items:center;font:800 18px/1 sans-serif;z-index:2}
+.a1{left:calc(33.333% - 17px)}.a2{left:calc(66.666% - 17px)}
+.qs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:#003a32;margin-top:2px}
+.q{background:#003a32;padding:14px 18px;font-size:14px;color:#cfe3d6}
+.q b{display:block;font:700 17px/1.2 "Inter Tight",sans-serif;color:#fff;margin-bottom:4px}
+.q .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#ff6f59;color:#fff;font:700 13px/1 sans-serif;margin-bottom:8px}
+.lanes{margin-top:18px;overflow-x:auto}
+.lane{display:grid;grid-template-columns:9em repeat(5,minmax(7.5em,1fr));gap:6px;margin-bottom:6px;min-width:720px}
+.lane>div{padding:10px 12px;border-radius:4px;font-size:14px;line-height:1.35}
+.lane .lab{font:700 15px/1.2 "Inter Tight",sans-serif;display:flex;align-items:center;background:none;padding-left:0}
+.lane.head>div{font:600 13px/1 Inter,sans-serif;color:var(--soft);padding-block:4px;background:none}
+.csm>div:not(.lab){background:var(--track)}
+.scl>div:not(.lab){background:var(--lime);border-left:4px solid var(--green2)}
+.diffs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.diff{border-top:3px solid var(--ink);padding-top:10px;font-size:15px}
+.diff b{font-family:"Inter Tight",sans-serif;display:block;font-size:17px;margin-bottom:4px}
+.route{position:relative;display:flex;justify-content:space-between;margin:26px 0 8px;padding:0 6px}
+.route::before{content:"";position:absolute;left:24px;right:24px;top:15px;height:8px;background:var(--green2);border-radius:4px}
+.stn{position:relative;text-align:center;font:700 14px/1.2 "Inter Tight",sans-serif;color:var(--green2);width:33%}
+.stn i{display:block;width:38px;height:38px;margin:0 auto 6px;border-radius:50%;background:var(--bg);border:8px solid var(--green2)}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:start;padding-block:28px;border-top:1px solid var(--line)}
+.opt .stage{font:700 14px/1 "Inter Tight",sans-serif;color:var(--green2)}
+.opt h3{font-size:26px;margin:6px 0 8px}
+.pts{list-style:none;padding:0;margin:10px 0 0}
+.pts li{padding:7px 0 7px 26px;position:relative;font-size:15px;border-top:1px solid var(--line)}
+.pts li::before{content:"";position:absolute;left:3px;top:14px;width:11px;height:11px;border-radius:50%;background:var(--green2)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font-size:13px;padding:5px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
+.viz{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+.viz h4{margin:0 0 10px;font:700 15px/1.2 "Inter Tight",sans-serif}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:16px;background:var(--track);border-radius:3px;position:relative}
+.bar .t span{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--green2)}
+.bar .t .base{background:none;border-right:3px dashed var(--soft);border-radius:0}
+.bar .t .goal{background:none;border-right:3px solid #ff6f59;border-radius:0}
+.bar.miss .t span:first-child{background:#ff6f59}
+.bar b{font-variant-numeric:tabular-nums;text-align:right}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--soft);margin-top:10px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:5px;vertical-align:middle}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;position:relative}
+.node{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:13px;text-align:center;position:relative}
+.node b{display:block;font:700 14px/1.2 "Inter Tight",sans-serif;margin-bottom:2px}
+.node:not(:last-child)::after{content:"→";position:absolute;right:-18px;top:50%;transform:translateY(-50%);color:var(--coral);font-weight:800}
+.split{display:flex;height:30px;border-radius:4px;overflow:hidden;margin-top:14px;font:600 13px/30px Inter,sans-serif;color:#fff}
+.split div{padding-left:10px;white-space:nowrap}
+.hub{position:relative;height:250px}
+.hub svg{position:absolute;inset:0;width:100%;height:100%}
+.reports{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.rep{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--bg)}
+.rep h5{margin:0 0 8px;font:700 13px/1 "Inter Tight",sans-serif;display:flex;align-items:center;gap:8px}
+.rep h5 i{width:10px;height:10px;border-radius:50%}
+.rep.drift h5 i{background:#ff6f59}.rep.win h5 i{background:var(--green2)}
+.rep ul{margin:0;padding-left:16px;font-size:14px}
+.rep li{margin-bottom:4px}
+.spark{width:100%;height:46px;display:block;margin-bottom:8px}
+.guard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);margin-top:18px}
+.gcol h3{display:flex;align-items:center;gap:10px}
+.gcol h3 i{width:16px;height:16px;border-radius:3px}
+.stop h3 i{background:#ff6f59}.go h3 i{background:var(--green2);border-radius:50%}
+.rule{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px;align-items:start}
+.rule svg{width:2.6em;height:2.6em}
+.rule b{display:block;font-family:"Inter Tight",sans-serif}
+.week{margin-top:22px;overflow-x:auto}
+.wk{display:grid;grid-template-columns:4.5em repeat(7,minmax(0,1fr));gap:4px;min-width:560px;font-size:12px}
+.wk div{height:26px;border-radius:3px}
+.wk .h{height:auto;color:var(--soft);text-align:center;background:none;font-weight:600}
+.wk .r{height:auto;background:none;color:var(--soft);display:flex;align-items:center}
+.wk .ok{background:var(--green2);opacity:.85}.wk .no{background:var(--track)}.wk .blk{background:repeating-linear-gradient(45deg,#ff6f59 0 5px,transparent 5px 9px)}
+.cad{display:grid;gap:12px;margin-top:14px}
+.cadrow{display:grid;grid-template-columns:10em minmax(0,1fr) 11em;gap:12px;align-items:center;font-size:14px}
+.cadrow b{font-family:"Inter Tight",sans-serif;font-size:15px}
+.dots{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--track)}
+.dots i.e{background:var(--green2)}.dots i.a{background:#ff6f59}
 .ladder{display:grid;gap:6px;margin-top:10px}
-.rung{display:grid;grid-template-columns:9.5em minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-radius:4px;background:var(--panel);border:1px solid var(--line);font-size:15px}
+.rung{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:9px 14px;border-radius:4px;background:var(--panel);border:1px solid var(--line);font-size:14px;border-left:6px solid var(--green2)}
+.rung.lag{border-left-color:#ff6f59}
 .rung b{font-family:"Inter Tight",sans-serif}
-.rung span:last-child{font-size:13px;color:var(--soft);white-space:nowrap}
-.rung.lead{border-left:6px solid var(--green2)}
-.rung.lag{border-left:6px solid #ff6f59}
-.big{font:800 clamp(34px,4vw,46px)/1 "Inter Tight",sans-serif;color:var(--green2);letter-spacing:-.02em}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:16px;margin-top:18px}
-.stat{border-top:3px solid var(--ink);padding-top:10px;font-size:15px}
+.scroll{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Inter Tight",sans-serif;font-size:14px;border-bottom:2px solid var(--ink)}
+td:first-child{font-weight:600}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
-ol.q{padding-left:22px;margin:8px 0 0}
-ol.q li{margin-bottom:8px}
-details{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
-summary{cursor:pointer;font-weight:600}
-details ul{font-size:14px;padding-left:18px}
-details li{margin-bottom:6px;overflow-wrap:anywhere}
+.src{columns:2;column-gap:40px;padding-left:18px;font-size:14px;margin:10px 0 0}
+.src li{margin-bottom:8px;break-inside:avoid;overflow-wrap:anywhere}
 footer{background:#00463c;color:#d9ead9;font-size:15px}
 footer b{color:#fff}
-@media(max-width:860px){.sys{grid-template-columns:minmax(0,1fr)}.arrow{display:none}.layer:nth-child(2){border-block:0}.heard{grid-template-columns:minmax(0,1fr)}.facts,.two{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:minmax(0,1fr);gap:8px}.route::before{left:28px;right:auto;top:20px;bottom:20px;width:8px;height:auto}.stop{padding-top:0;padding-left:68px}.stop .dot{top:0;left:12px}.stop .sum{min-height:0}}
-@media(max-width:600px){.heard ul{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:8px 6px}td:first-child{white-space:normal}.rung{grid-template-columns:minmax(0,1fr)}.rung span:last-child{white-space:normal}.card div{grid-template-columns:minmax(0,1fr);gap:2px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0;text-align:right}.stack td::before{content:attr(data-l);font-weight:600;text-align:left;color:var(--soft)}}
-@media(prefers-reduced-motion:no-preference){.stop.now .dot{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,111,89,.25)}}}
+@media(max-width:860px){.sys{grid-template-columns:minmax(0,1fr)}.arrow{display:none}.qs{grid-template-columns:repeat(2,minmax(0,1fr))}.opt,.two,.guard{grid-template-columns:minmax(0,1fr)}.diffs{grid-template-columns:minmax(0,1fr)}.src{columns:1}}
+@media(max-width:600px){.qs{grid-template-columns:minmax(0,1fr)}.reports{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.node:nth-child(2)::after{display:none}.bar{grid-template-columns:6.5em minmax(0,1fr) 3.6em;font-size:13px}.cadrow{grid-template-columns:minmax(0,1fr)}.rung{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:8px 6px}.stn{font-size:12px}}
 </style>
 </head>
 <body>
 
 <header class="band hero">
   <div class="wrap">
-    <p class="from">Daniel Bowker · follow-up to our conversation on December 10, 2026</p>
-    <h1>Scaling adoption without CSMs: let JO deliver, and decide outside it</h1>
-    <p class="lead">You asked where the brain should live and how you'd know it works. My answer: keep Journey Orchestrator as the delivery engine, move the decision about <em>who gets which play, and how often</em> into one layer outside it, and prove each step with account-level holdouts before adding more autonomy.</p>
+    <p class="disc"><span><b>A personal thinking exercise.</b> I have no real knowledge of your systems, data or processes. Everything here is a starting point for discussion. Before acting on any of it, check with Chris and the team.</span></p>
+    <p style="font-size:14px;color:#b8d3c4">Daniel Bowker · follow-up to our conversation on December 10, 2026</p>
+    <h1>Scaling adoption without CSMs: one way to think about it</h1>
+    <p class="lead">I like the idea of a brain that sits outside Gainsight. Whether it's the right fit comes down to your data: what type of data you have, where it's stored, and who can access what. I imagine that also opens a bigger conversation about data governance. Here is how I'd picture the pieces fitting together, if the data allows it.</p>
 
-    <div class="sys" role="img" aria-label="Three layers: data feeds a decision layer, which sends plays to delivery channels; results feed back through holdout measurement.">
-      <div class="layer">
-        <span class="tag">1 · Data</span>
-        <h3>What's true</h3>
-        <ul>
-          <li>Product telemetry: core actions, MAU, MCU</li>
-          <li>AI token use, paired with a value signal</li>
-          <li>Persona, support tickets, past touches</li>
-          <li>Holdout flag on every account</li>
-        </ul>
-        <p class="who">Owned by data science: definitions and scores</p>
-      </div>
-      <div class="layer">
-        <span class="tag">2 · Decide (the brain)</span>
-        <h3>What should happen next</h3>
-        <ul>
-          <li>Pick the next best play for each user</li>
-          <li>Check eligibility and the contact cap for the persona</li>
-          <li>Write the play and a reason code to Gainsight</li>
-          <li>Rules first, then scores, then agents</li>
-        </ul>
-        <p class="who">Shared: systems owner runs the policy, data science tunes the models</p>
-      </div>
-      <div class="layer">
-        <span class="tag">3 · Deliver</span>
-        <h3>Make it happen</h3>
-        <ul>
-          <li>JO programs filter on "play = X and eligible"</li>
-          <li>Email, in-app guides, Slack, courses</li>
-          <li>CTAs when a person needs to step in</li>
-          <li>Agents later, through the same contract</li>
-        </ul>
-        <p class="who">Owned by the systems owner: JO, PX, integrations</p>
-      </div>
-      <span class="arrow a1" aria-hidden="true">→</span>
-      <span class="arrow a2" aria-hidden="true">→</span>
+    <div class="sys" role="img" aria-label="Data feeds a decision layer, which sends plays to Gainsight for delivery.">
+      <div class="layer"><span class="tag">1 · Data</span><h3>What's true</h3><p>Usage, core actions, MAU and MCU, AI token use, persona, support history</p></div>
+      <div class="layer mid"><span class="tag">2 · Decide</span><h3>What happens next</h3><p>Picks each person's next play and checks cadence and timing guardrails</p></div>
+      <div class="layer"><span class="tag">3 · Deliver</span><h3>Make it happen</h3><p>Journey Orchestrator sends email, Slack, courses and CTAs</p></div>
+      <span class="arrow a1" aria-hidden="true">→</span><span class="arrow a2" aria-hidden="true">→</span>
     </div>
-    <div class="loop"><span class="pill">Measure</span> Every play has a holdout. Results go back to <b>Data</b>, so plays that don't add lift get cut and the brain gets smarter.</div>
+    <div class="qs">
+      <div class="q"><span class="n">1</span><b>What type?</b>Product telemetry, token logs, support tickets, survey answers</div>
+      <div class="q"><span class="n">2</span><b>Where stored?</b>Warehouse, Gainsight, product databases, or a mix</div>
+      <div class="q"><span class="n">3</span><b>Who can access?</b>Which teams and tools may read and write each source</div>
+      <div class="q"><span class="n">4</span><b>Governance</b>Which uses are approved, and who signs off on new ones</div>
+    </div>
   </div>
 </header>
 
 <section class="band">
-  <div class="wrap heard">
-    <div>
-      <h2>What I heard you're solving</h2>
-      <p>Customers with no CSM should still reach the outcomes a CSM drives, judged by the same numbers.</p>
+  <div class="wrap">
+    <h2>How a scaled journey differs from a named CSM journey</h2>
+    <p>The stages stay the same. What changes is who notices, who decides, and how often the customer hears from you.</p>
+    <div class="lanes" role="img" aria-label="Two lanes comparing a named CSM journey and a scaled journey across five stages.">
+      <div class="lane head"><div></div><div>Onboard</div><div>Adopt</div><div>Expand use</div><div>Risk</div><div>Renew</div></div>
+      <div class="lane csm"><div class="lab">Named CSM</div><div>Kickoff call, custom plan</div><div>Regular check-ins, judgment on what to push</div><div>Spots chances in conversation</div><div>Hears it early, calls the customer</div><div>Business review, relationship</div></div>
+      <div class="lane scl"><div class="lab">Scaled</div><div>Welcome journey by persona</div><div>Plays triggered by core actions</div><div>Usage signals start the next play</div><div>Score drop starts a CTA for a pooled team</div><div>Value summary built from usage</div></div>
     </div>
-    <ul>
-      <li><b>Same KPIs as human CSMs</b>MAU as the north star, MCU as the stricter cut, token consumption for AI products.</li>
-      <li><b>Crawl, walk, run</b>Digital journeys today, an agentic brain next, then multi-agent orchestration by scenario.</li>
-      <li><b>Policy where no human is</b>Contact limits that differ by persona. An executive buyer hears from you less than an end user.</li>
-      <li><b>Build vs. buy, and what sits where</b>How Gainsight, the agent layer and the data layer connect, and who owns each part.</li>
-    </ul>
+    <div class="diffs">
+      <div class="diff"><b>Data replaces memory</b>A CSM remembers the customer. A scaled journey only knows what the data says, so data quality sets the ceiling.</div>
+      <div class="diff"><b>Cadence becomes a rule</b>A CSM reads the room. At scale, contact cadence and timing have to be written down and checked.</div>
+      <div class="diff"><b>People step in by exception</b>Humans join only when a signal calls for it, so the hand-off points have to be designed up front.</div>
+    </div>
   </div>
 </section>
 
 <section class="band tint">
-  <div class="wrap">
-    <h2>JO is a strong sender but can't act as the brain</h2>
-    <p>I checked this against Gainsight's current documentation and community, so it's more than my own experience.</p>
-    <div class="facts">
-      <div>
-        <h3>What JO does well</h3>
-        <ul class="check">
-          <li>Sends email and surveys, starts in-app guides through PX, posts to Slack, assigns courses, creates CTAs</li>
-          <li>Branches on fields, events and earlier step results (up to 5 branches per Evaluate step)</li>
-          <li>Calls an outside API in the middle of a journey</li>
-          <li>Reads audiences from segments, queries, Data Designer or events</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Where it runs out</h3>
-        <ul class="check no">
-          <li>Each program only knows about itself. Nothing decides which play a person should get next across programs</li>
-          <li>No documented per-person cap across programs. Customers have asked for one since 2019, and again in January 2026</li>
-          <li>Branches are fixed rules, so it can't learn which plays actually cause lift</li>
-          <li>Gainsight's 2026 agent tools (MCP, Agent Studio) can write records and CTAs, but no source shows them enrolling people in a JO program</li>
-        </ul>
-      </div>
-    </div>
-    <p class="note" style="margin-top:14px">This is the over-messaging point I raised: since JO can't see across journeys, the cap and the choice of play have to live one layer up.</p>
-  </div>
-</section>
-
-<section class="band">
   <div class="wrap">
     <h2>Three options, run as one route</h2>
-    <p>These options are stages, not rivals. Each one has a gate to clear before moving on, so you aren't paying for autonomy before the basics are proven. Effort and timing are my planning estimates for one systems owner with part-time data science help.</p>
+    <p>These are stages, not rivals. Each one builds on the last.</p>
+    <div class="route" aria-hidden="true"><div class="stn"><i></i>A · Crawl</div><div class="stn"><i></i>B · Walk</div><div class="stn"><i></i>C · Run</div></div>
 
-    <div class="route">
-      <div class="stop now">
-        <span class="dot"></span>
-        <span class="stage">Option A · Crawl+</span>
-        <h3>Smarter JOs</h3>
-        <p class="sum">Tighten what's live now: plays tied to core actions, one shared touch counter, and holdouts.</p>
-        <div class="card"><dl>
-          <div><dt>What changes</dt><dd>Persona-based programs. MCU and token-value fields on the record. A "touches in last 30 days" field kept up to date by Rules Engine and used as a filter in every program.</dd></div>
-          <div><dt>Effort</dt><dd>Low: mostly configuration and analysis</dd></div>
-          <div><dt>Time to value</dt><dd>Weeks</dd></div>
-          <div class="risk"><dt>Watch for</dt><dd>Too many programs, fixed branches, and fatigue building up between programs</dd></div>
-          <div class="gate"><dt>Gate to B</dt><dd>MCU is shown to predict retention, the global holdout is live, and every program respects the cap</dd></div>
-        </dl></div>
+    <div class="opt">
+      <div>
+        <span class="stage">Option A · Crawl</span>
+        <h3>Goals per program, measured against a baseline</h3>
+        <ul class="pts">
+          <li>Set one clear goal for each JO program, such as "40% connect a connector within 14 days"</li>
+          <li>Capture a baseline before changes, so you can see the real difference</li>
+          <li>Review each program against its goal. If it falls short, talk about what to change</li>
+          <li>Use the existing email-count process to keep contact cadence in check</li>
+        </ul>
+        <div class="meta"><span class="chip">Effort: low</span><span class="chip">Time: weeks</span></div>
       </div>
-      <div class="stop">
-        <span class="dot"></span>
-        <span class="stage">Option B · Walk</span>
-        <h3>Outside decision layer</h3>
-        <p class="sum">The brain runs in the warehouse and writes each user's next play to Gainsight. JO just delivers it.</p>
-        <div class="card"><dl>
-          <div><dt>What changes</dt><dd>A nightly job scores eligible plays (rules plus a likelihood score) and writes <i>next play</i>, a reason and an eligibility flag. The Events API handles the few triggers that need to be real time.</dd></div>
-          <div><dt>Effort</dt><dd>Medium: pipeline, model, integration, monitoring</dd></div>
-          <div><dt>Time to value</dt><dd>About one quarter to the first lift readout</dd></div>
-          <div class="risk"><dt>Watch for</dt><dd>API rate limits (nightly scoring has to go through bulk loads), unclear field ownership, and models that chase users who would act anyway</dd></div>
-          <div class="gate"><dt>Gate to C</dt><dd>Beats rules-only in an account-randomized test, and plays with no lift have been cut</dd></div>
-        </dl></div>
-      </div>
-      <div class="stop">
-        <span class="dot"></span>
-        <span class="stage">Option C · Run</span>
-        <h3>Orchestrated agents</h3>
-        <p class="sum">An orchestrator hands each scenario to a specialist agent. JO stays the reliable sender.</p>
-        <div class="card"><dl>
-          <div><dt>What changes</dt><dd>Specialist agents for onboarding, connector adoption, AI and token adoption, and risk. They act through MCP and APIs, using the same data contract as B, and need human approval for risky actions.</dd></div>
-          <div><dt>Effort</dt><dd>High: agent engineering, evaluations, guardrails</dd></div>
-          <div><dt>Time to value</dt><dd>Two or more quarters after B is stable</dd></div>
-          <div class="risk"><dt>Watch for</dt><dd>Cost and weak proof of value. Gartner expects over 40% of agentic AI projects to be canceled by the end of 2027</dd></div>
-          <div class="gate"><dt>Go when</dt><dd>An agent beats B in a holdout on a task B can't do, such as reading support threads or agent usage logs</dd></div>
-        </dl></div>
+      <div>
+        <div class="viz">
+          <h4>Example: program goals vs. results</h4>
+          <div class="bars">
+            <div class="bar"><span>Welcome</span><div class="t"><span style="width:62%"></span><span class="base" style="width:48%"></span><span class="goal" style="width:60%"></span></div><b>62%</b></div>
+            <div class="bar"><span>Connector</span><div class="t"><span style="width:44%"></span><span class="base" style="width:30%"></span><span class="goal" style="width:40%"></span></div><b>44%</b></div>
+            <div class="bar miss"><span>First AI task</span><div class="t"><span style="width:22%"></span><span class="base" style="width:20%"></span><span class="goal" style="width:35%"></span></div><b>22%</b></div>
+            <div class="bar miss"><span>Admin setup</span><div class="t"><span style="width:51%"></span><span class="base" style="width:52%"></span><span class="goal" style="width:65%"></span></div><b>51%</b></div>
+          </div>
+          <div class="legend"><span><i style="background:var(--green2)"></i>Result</span><span><i style="border-right:3px dashed var(--soft)"></i>Baseline</span><span><i style="border-right:3px solid #ff6f59"></i>Goal</span><span><i style="background:#ff6f59"></i>Below goal</span></div>
+        </div>
+        <div class="reports">
+          <div class="rep drift"><h5><i></i>Drift and near-miss reports</h5><ul><li>Programs below goal for 2 reviews in a row</li><li>Programs no better than their baseline</li><li>People who qualified but were skipped</li><li>Rising unsubscribes per program</li></ul></div>
+          <div class="rep win"><h5><i></i>Success reports</h5><ul><li>Goal attainment per program, by month</li><li>Change from baseline, by persona</li><li>Core-action completion after each play</li></ul></div>
+        </div>
       </div>
     </div>
 
-    <div class="rec"><p><b>My recommendation:</b> run A now and start B in parallel, because B is the brain you described. Build the decision layer yourselves, since the telemetry and token data live in your warehouse and you need cap and holdout control in one place. Buy the parts that are standard, like risk summaries and handoff notes, from Gainsight's agent tools or a peer vendor. The data contract from B (play, reason, eligibility) is the base that C plugs into, so none of the work is wasted.</p></div>
+    <div class="opt">
+      <div>
+        <span class="stage">Option B · Walk</span>
+        <h3>Data science picks the next play, and a holdout proves it</h3>
+        <ul class="pts">
+          <li>The data science team sends a daily load to Gainsight with each person's next play, a reason and an eligibility flag</li>
+          <li>JO programs read that field and deliver the play</li>
+          <li>A holdout group of accounts gets no non-essential plays, which shows the true lift</li>
+          <li>Plays that show no lift get cut, which also means fewer emails</li>
+        </ul>
+        <div class="meta"><span class="chip">Effort: medium</span><span class="chip">Time: about a quarter</span></div>
+      </div>
+      <div>
+        <div class="viz">
+          <h4>Daily flow</h4>
+          <div class="flow">
+            <div class="node"><b>Data science</b>scores each person</div>
+            <div class="node"><b>Daily load</b>next play, reason, eligible</div>
+            <div class="node"><b>Gainsight</b>fields updated</div>
+            <div class="node"><b>JO</b>delivers the play</div>
+          </div>
+          <div class="split"><div style="width:90%;background:var(--green2)">Gets plays · 90%</div><div style="width:10%;background:#ff6f59" title="Holdout 10%">10%</div></div>
+          <p class="note" style="margin:6px 0 0">Accounts are split at random. Comparing the two groups shows what the plays actually add. Braze suggests a holdout of at most 10%.</p>
+        </div>
+        <div class="reports">
+          <div class="rep drift"><h5><i></i>Drift and near-miss reports</h5><ul><li>Daily load late, missing or partial</li><li>Plays stale for more than 3 days</li><li>Holdout accounts that got a message by mistake</li><li>Plays with no lift over the holdout</li></ul></div>
+          <div class="rep win"><h5><i></i>Success reports</h5>
+            <svg class="spark" viewBox="0 0 200 46" preserveAspectRatio="none" aria-label="Example: MCU rate rising for the play group above the holdout"><polyline points="0,36 40,34 80,30 120,24 160,18 200,12" fill="none" stroke="var(--green2)" stroke-width="3"/><polyline points="0,36 40,35 80,34 120,33 160,33 200,32" fill="none" stroke="#ff6f59" stroke-width="2" stroke-dasharray="4 3"/></svg>
+            <ul><li>Lift over the holdout: MCU and MAU</li><li>Lift per play, ranked</li><li>Fewer emails sent per core action gained</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="opt">
+      <div>
+        <span class="stage">Option C · Run</span>
+        <h3>Orchestrated agents</h3>
+        <ul class="pts">
+          <li>An orchestrator agent hands each scenario to a specialist agent</li>
+          <li>Specialists cover onboarding, connector adoption, AI adoption and risk</li>
+          <li>Agents use the same daily next-play data as Option B, and JO stays the reliable sender</li>
+          <li>A person approves risky actions before they go out</li>
+        </ul>
+        <div class="meta"><span class="chip">Effort: high</span><span class="chip">Time: 2+ quarters after B</span></div>
+        <p class="note" style="margin-top:10px">Gartner expects over 40% of agentic AI projects to be canceled by the end of 2027, so this stage should prove itself against Option B first.</p>
+      </div>
+      <div>
+        <div class="viz">
+          <h4>Who does what</h4>
+          <div class="hub" id="hub"><svg id="hubsvg" role="img" aria-label="An orchestrator in the center connected to four specialist agents and to Journey Orchestrator."></svg></div>
+        </div>
+        <div class="reports">
+          <div class="rep drift"><h5><i></i>Drift and near-miss reports</h5><ul><li>Actions blocked by guardrails, by reason</li><li>Actions a person rejected at approval</li><li>Agent choices that differ from Option B's pick</li><li>Escalations to a person, by scenario</li></ul></div>
+          <div class="rep win"><h5><i></i>Success reports</h5><ul><li>Tasks completed per agent</li><li>Approval rate trending up</li><li>Results compared with Option B on the same goals</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Guardrails: no email at the wrong time, and the right email at the right time</h2>
+    <p>These are options to pick from. Each one would need the right data and approval from Chris and the team.</p>
+    <div class="guard">
+      <div class="gcol stop">
+        <h3><i></i>Hold the email when…</h3>
+        <div class="rule"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#ff6f59" stroke-width="3"/><path d="M12 20h16" stroke="#ff6f59" stroke-width="3"/></svg><div><b>An urgent support ticket is open</b>Pause adoption emails until it's resolved.</div></div>
+        <div class="rule"><svg viewBox="0 0 40 40"><rect x="6" y="9" width="28" height="25" rx="3" fill="none" stroke="#ff6f59" stroke-width="3"/><path d="M6 16h28" stroke="#ff6f59" stroke-width="3"/></svg><div><b>A renewal or pricing talk is underway</b>Don't send messages that compete with it.</div></div>
+        <div class="rule"><svg viewBox="0 0 40 40"><path d="M6 30 20 8l14 22z" fill="none" stroke="#ff6f59" stroke-width="3"/><path d="M20 17v6" stroke="#ff6f59" stroke-width="3"/></svg><div><b>There's an outage or incident</b>Freeze non-essential sends for affected accounts.</div></div>
+        <div class="rule"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#ff6f59" stroke-width="3"/><path d="M20 10v10l7 5" stroke="#ff6f59" stroke-width="3" fill="none"/></svg><div><b>It's outside their working hours</b>Queue it for local business hours and skip weekends and holidays.</div></div>
+        <div class="rule"><svg viewBox="0 0 40 40"><rect x="8" y="12" width="24" height="18" rx="2" fill="none" stroke="#ff6f59" stroke-width="3"/><path d="M8 12l12 9 12-9" stroke="#ff6f59" stroke-width="3" fill="none"/></svg><div><b>They just heard from you</b>Respect the contact cadence for their persona, across every program.</div></div>
+      </div>
+      <div class="gcol go">
+        <h3><i></i>Send the email when…</h3>
+        <div class="rule"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="var(--green2)" stroke-width="3"/><path d="M12 20l6 6 11-12" stroke="var(--green2)" stroke-width="3" fill="none"/></svg><div><b>They finish a step</b>The next step goes out right after the last one is done, while it's fresh.</div></div>
+        <div class="rule"><svg viewBox="0 0 40 40"><path d="M5 12l10 10 8-6 12 12" stroke="var(--green2)" stroke-width="3" fill="none"/></svg><div><b>Usage drops from their own baseline</b>A helpful nudge before the drop becomes a risk.</div></div>
+        <div class="rule"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="var(--green2)" stroke-width="3"/><path d="M20 10v10l7 5" stroke="var(--green2)" stroke-width="3" fill="none"/></svg><div><b>It's their best time</b>Send when this person usually opens email.</div></div>
+        <div class="rule"><svg viewBox="0 0 40 40"><rect x="6" y="9" width="28" height="25" rx="3" fill="none" stroke="var(--green2)" stroke-width="3"/><path d="M6 16h28M13 24h6" stroke="var(--green2)" stroke-width="3"/></svg><div><b>A milestone is coming</b>A value summary well ahead of renewal, not during it.</div></div>
+        <div class="rule"><svg viewBox="0 0 40 40"><circle cx="14" cy="15" r="6" fill="none" stroke="var(--green2)" stroke-width="3"/><circle cx="27" cy="15" r="6" fill="none" stroke="var(--green2)" stroke-width="3"/><path d="M5 33c2-7 16-7 18 0M18 33c2-7 16-7 18 0" stroke="var(--green2)" stroke-width="3" fill="none"/></svg><div><b>A new user joins</b>Welcome them in their first days, when they're most open to help.</div></div>
+      </div>
+    </div>
+    <div class="week" role="img" aria-label="Example week for one end user: send windows during work hours, blocked during an open ticket and on the weekend.">
+      <h3 style="margin-bottom:8px">Example: one end user's week</h3>
+      <div class="wk">
+        <div class="h"></div><div class="h">Mon</div><div class="h">Tue</div><div class="h">Wed</div><div class="h">Thu</div><div class="h">Fri</div><div class="h">Sat</div><div class="h">Sun</div>
+        <div class="r">Morning</div><div class="ok"></div><div class="blk"></div><div class="blk"></div><div class="ok"></div><div class="ok"></div><div class="no"></div><div class="no"></div>
+        <div class="r">Afternoon</div><div class="ok"></div><div class="blk"></div><div class="ok"></div><div class="ok"></div><div class="no"></div><div class="no"></div><div class="no"></div>
+        <div class="r">Night</div><div class="no"></div><div class="no"></div><div class="no"></div><div class="no"></div><div class="no"></div><div class="no"></div><div class="no"></div>
+      </div>
+      <div class="legend"><span><i style="background:var(--green2)"></i>OK to send</span><span><i style="background:repeating-linear-gradient(45deg,#ff6f59 0 5px,transparent 5px 9px)"></i>Held: urgent ticket open</span><span><i style="background:var(--track)"></i>Outside work hours</span></div>
+    </div>
   </div>
 </section>
 
 <section class="band tint">
   <div class="wrap two">
     <div>
-      <h2>Contact limits by persona, stated as starting points</h2>
-      <p>I found no published benchmark for B2B contact frequency by persona. So these numbers are where to start, and the real value is the test that tunes them. Run one lower-frequency group per persona, randomized by account, and keep whichever limit gives more core-action completions with fewer dismissals.</p>
-      <p class="note">What the tools agree on: one central cap, cooldowns between in-app guides, a priority order, and exemptions for transactional and security messages. Steady cadence matters too. Senders who mailed irregularly saw about twice the unsubscribes of steady senders (MailerLite, 2024).</p>
+      <h2>Contact cadence by persona</h2>
+      <p>I found no published B2B benchmark for contact cadence by persona, so these are only starting points. In Option A, each program's goal shows whether a cadence is working. In Option B, the holdout shows it.</p>
+      <p class="note">A steady rhythm matters too. In MailerLite's 2024 data, irregular senders saw about twice the unsubscribes of steady senders.</p>
     </div>
-    <div class="scroll">
-      <table class="stack">
-        <thead><tr><th>Persona</th><th>Starting limit</th><th>Content</th><th>Fatigue signal</th></tr></thead>
-        <tbody>
-          <tr><td data-l="Persona">Executive buyer</td><td data-l="Starting limit">1 email a month, fixed day</td><td data-l="Content">Value summary: MCU trend, AI value</td><td data-l="Fatigue signal">Opens falling over time</td></tr>
-          <tr><td data-l="Persona">Admin / champion</td><td data-l="Starting limit">1 email a week, plus in-app</td><td data-l="Content">Setup, connectors, seats, AI governance</td><td data-l="Fatigue signal">Play completion, guide dismissals</td></tr>
-          <tr><td data-l="Persona">End user</td><td data-l="Starting limit">In-app first, 2 emails a month</td><td data-l="Content">Next core action, first AI task</td><td data-l="Fatigue signal">Dismissals, new tickets</td></tr>
-          <tr><td data-l="Persona">Everyone</td><td data-l="Starting limit">1 active play at a time</td><td data-l="Content">Transactional messages exempt</td><td data-l="Fatigue signal">Skipped sends, by reason</td></tr>
-        </tbody>
-      </table>
+    <div>
+      <div class="cad" role="img" aria-label="Example 30-day cadence: executive buyer 1 email, admin 4 emails, end user 2 emails plus in-app help.">
+        <div class="cadrow"><b>Executive buyer</b><div class="dots" id="d1"></div><span>1 email a month: value summary</span></div>
+        <div class="cadrow"><b>Admin / champion</b><div class="dots" id="d2"></div><span>About 1 a week: setup and rollout</span></div>
+        <div class="cadrow"><b>End user</b><div class="dots" id="d3"></div><span>2 a month plus in-product help</span></div>
+      </div>
+      <div class="legend"><span><i style="background:var(--green2)"></i>Email</span><span><i style="background:#ff6f59"></i>In-product help</span><span>Each dot is one day in a 30-day month</span></div>
     </div>
   </div>
 </section>
@@ -276,25 +327,16 @@ footer b{color:#fff}
 <section class="band">
   <div class="wrap two">
     <div>
-      <h2>How you'll know it's working: holdouts by account, read up a ladder</h2>
-      <p><b>Two holdouts.</b> A standing global holdout of 5–10% of accounts that gets no non-essential plays shows what the whole program is worth. A small holdout per play shows which plays earn their place. Randomize by <i>account</i>, not user, because users in one workspace influence each other.</p>
-      <p><b>Expect to cut plays.</b> BCG reports that teams moving to lift-based scoring usually find 20–40% of their programs add almost nothing. For you, that means fewer emails and less fatigue.</p>
-      <div class="stats">
-        <div class="stat"><div class="big">~1,350</div>accounts per group to detect a 5-point lift on a 30% base rate (standard sample-size rule)</div>
-        <div class="stat"><div class="big">~50%</div>less noise when you adjust for each account's past behavior (CUPED, Microsoft/Bing). That means smaller cohorts work.</div>
-      </div>
+      <h2>How the holdout in Option B is read</h2>
+      <p>Randomize by account, not by user, because people in one workspace influence each other. Read the results from fast signals down to slow ones.</p>
+      <p class="note">For scale: with a 30% base rate, spotting a 5-point lift takes about 1,350 accounts per group. Adjusting for each account's past behavior (CUPED) can cut the noise by about half.</p>
     </div>
-    <div>
-      <h3>Read results from top to bottom</h3>
-      <div class="ladder">
-        <div class="rung lead"><b>Guardrails</b><span>Unsubscribes, dismissals, tickets</span><span>Daily</span></div>
-        <div class="rung lead"><b>Reach</b><span>Play delivered and seen</span><span>Days</span></div>
-        <div class="rung lead"><b>Play action</b><span>Did they connect the connector?</span><span>1–2 weeks</span></div>
-        <div class="rung lead"><b>Core usage</b><span>Weekly core actions; tokens with a value signal</span><span>Weeks</span></div>
-        <div class="rung lag"><b>MAU / MCU</b><span>Per licensed seat, against the holdout</span><span>Monthly</span></div>
-        <div class="rung lag"><b>Retention</b><span>GRR, NRR, expansion against the global holdout</span><span>Renewal cycle</span></div>
-      </div>
-      <p class="note" style="margin-top:10px">A leading metric becomes a play's goal only after holdouts show that plays move it and that it predicts retention. No public study proves that link for digital CS, so it has to be shown on your own data.</p>
+    <div class="ladder">
+      <div class="rung"><b>Guardrails</b><span>Unsubscribes, held sends, tickets · daily</span></div>
+      <div class="rung"><b>Play action</b><span>Did they do the thing? · 1–2 weeks</span></div>
+      <div class="rung"><b>Core usage</b><span>Weekly core actions; tokens with a value signal · weeks</span></div>
+      <div class="rung lag"><b>MAU / MCU</b><span>Per licensed seat, play group vs. holdout · monthly</span></div>
+      <div class="rung lag"><b>Retention</b><span>GRR, NRR, expansion · renewal cycle</span></div>
     </div>
   </div>
 </section>
@@ -302,70 +344,79 @@ footer b{color:#fff}
 <section class="band tint">
   <div class="wrap">
     <h2>Working with data science: who owns what</h2>
-    <p>The journeys are driven by data, so the split has to be clear. Data science owns what's true and what works. The systems owner owns how it runs, how it connects, and the guardrails around it.</p>
     <div class="scroll">
-      <table class="stack">
-        <thead><tr><th>Area</th><th>Data science</th><th>Systems owner (my side)</th></tr></thead>
+      <table>
+        <thead><tr><th>Area</th><th>Data science</th><th>Systems owner</th></tr></thead>
         <tbody>
-          <tr><td data-l="Area">Metrics</td><td data-l="Data science">MCU and token-value definitions; proof they predict retention</td><td data-l="Systems owner">Getting those fields into Gainsight; dashboards; data quality</td></tr>
-          <tr><td data-l="Area">Decisions</td><td data-l="Data science">Likelihood and lift models; reason codes</td><td data-l="Systems owner">Play library, eligibility, priority, rules fallback</td></tr>
-          <tr><td data-l="Area">Contact policy</td><td data-l="Data science">Design and readout of the frequency tests</td><td data-l="Systems owner">Caps, cooldowns, shared touch counter, exemptions</td></tr>
-          <tr><td data-l="Area">Testing</td><td data-l="Data science">Randomization, sample size, analysis</td><td data-l="Systems owner">Holdout flag honored in JO, PX, agents and support</td></tr>
-          <tr><td data-l="Area">Integration</td><td data-l="Data science">Model outputs in the warehouse</td><td data-l="Systems owner">Snowflake/S3, Events API, rate-limit budget, JO audiences, MCP permissions</td></tr>
-          <tr><td data-l="Area">Agents</td><td data-l="Data science">Evaluations and lift tests of agent choices</td><td data-l="Systems owner">Approval steps, access, token budgets, audit trail</td></tr>
+          <tr><td>Metrics</td><td>MCU and token-value definitions</td><td>Fields in Gainsight, dashboards, data quality</td></tr>
+          <tr><td>Next play</td><td>Scores, reasons, the daily load</td><td>Play library, eligibility, JO programs</td></tr>
+          <tr><td>Cadence and timing</td><td>Testing which cadence works</td><td>Guardrail rules, exemptions</td></tr>
+          <tr><td>Measurement</td><td>Holdout design and analysis</td><td>Program goals, baselines, reports</td></tr>
+          <tr><td>Agents</td><td>Evaluating agent choices</td><td>Approvals, access, audit trail</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note" style="margin-top:10px">The handoff point is one shared record per user: <i>next play, score, reason, eligible, holdout</i>. If both teams agree on that record, each side can change its own work without breaking the other's.</p>
+    <p class="note" style="margin-top:10px">Like everything else here, this split is a suggestion. The real one depends on your data governance and on Chris and the team.</p>
   </div>
 </section>
 
 <section class="band">
-  <div class="wrap two">
-    <div>
-      <h2>What I'd do in the first 30 days</h2>
-      <ol class="q">
-        <li>List every live program, how many people it reaches, and how many touches each persona actually gets in 30 days.</li>
-        <li>Check the MCU definition against retention six months later, with data science.</li>
-        <li>Set up the global holdout and the shared touch counter, so new plays launch measurable from day one.</li>
-        <li>Agree on the shared decision record with data science, then pilot B on one play, such as connector adoption.</li>
-      </ol>
-    </div>
-    <div>
-      <h2>Four facts to confirm with Gainsight</h2>
-      <ol class="q">
-        <li>Whether the documented limit of 2,000 active participants per program applies at your scale.</li>
-        <li>Whether a native cap across programs has shipped since the January 2026 request.</li>
-        <li>Whether JO audiences can read a custom object directly, or only through Data Designer.</li>
-        <li>When Agent Studio will be generally available, what it costs, and whether agents will be able to start JO programs.</li>
-      </ol>
-    </div>
-  </div>
   <div class="wrap">
-    <details>
-      <summary>Sources</summary>
-      <ul>
-        <li>Gainsight Support: JO Program Elements; CS System Limits; Operational Email Guidelines; Events API; Custom Object API; Snowflake and S3 connectors (accessed December 2026).</li>
-        <li>Gainsight Community: "Daily email send cap for journeys" idea (Jan 2026); "Can I limit the number of emails a contact receives in JO" (2019).</li>
-        <li>Gainsight press releases: MCP for Gainsight CS and Staircase (Apr 2, 2026); Agentic Stack and Agent Studio (May 2026).</li>
-        <li>BCG, "The science behind next-best-action programs" (Jun 2026).</li>
-        <li>California Management Review, "To treat or not to treat: five lessons from uplift modeling" (Nov 2025).</li>
-        <li>Amplitude, 2025 product benchmark (Sep 2025): day-7 activation predicts 3-month retention.</li>
-        <li>Gainsight, 2025 CS Index (Jan 2026). These figures are vendor-reported.</li>
-        <li>Braze Docs, global control groups (at least 1,000 users, at most 10%); Spotify Confidence on cluster randomization; Deng et al. 2013 (CUPED); Statsig CUPED docs.</li>
-        <li>MailerLite 2024 data via MediaPost; Pendo, Amplitude and Iterable docs on throttling and frequency caps.</li>
-        <li>Anthropic, "Building effective agents" (Dec 2024); Gartner press release on agentic AI projects (Jun 25, 2025).</li>
-      </ul>
-      <p class="note">Contact limits, effort and timing are my own estimates, labeled as such above. Vendor figures are the vendors' claims.</p>
-    </details>
+    <h2>Sources</h2>
+    <ol class="src">
+      <li><a href="https://support.gainsight.com/gainsight_nxt/Journey_Orchestrator_and_Email_Templates/Redesigned_Advanced_Program/02_Program_Elements">Gainsight Support: JO Program Elements</a></li>
+      <li><a href="https://support.gainsight.com/gainsight_nxt/Administration_and_Permissions/General_Administration/Gainsight_CS_System_Limits">Gainsight Support: CS System Limits</a></li>
+      <li><a href="https://support.gainsight.com/gainsight_nxt/Connectors/DB_Based_Connectors/Snowflake_Connector">Gainsight Support: Snowflake Connector</a></li>
+      <li><a href="https://support.gainsight.com/gainsight_nxt/Connectors/File-Based_Integration_-_Connectors_2.0/Gainsight_S3_Connector">Gainsight Support: S3 Connector</a></li>
+      <li><a href="https://communities.gainsight.com/ideas/daily-email-send-cap-for-journeys-30161">Gainsight Community: Daily email send cap for journeys (2026)</a></li>
+      <li><a href="https://www.gainsight.com/press/gainsight-opens-its-platform-with-mcp-bringing-customer-retention-into-the-agentic-era/">Gainsight: MCP launch (Apr 2026)</a></li>
+      <li><a href="https://www.gainsight.com/press/gainsight-launches-the-agentic-stack-for-customer-retention">Gainsight: Agentic Stack (May 2026)</a></li>
+      <li><a href="https://www.gainsight.com/blog/what-customer-success-teams-are-prioritizing-in-2026-and-what-the-data-shows-is-working/">Gainsight: 2025 CS Index (Jan 2026)</a></li>
+      <li><a href="https://www.bcg.com/publications/2026/the-science-behind-next-best-action-programs">BCG: The science behind next-best-action programs (Jun 2026)</a></li>
+      <li><a href="https://cmr.berkeley.edu/2025/11/to-treat-or-not-to-treat-five-lessons-learned-from-using-uplift-modeling-to-optimize-marketing-campaigns/">California Management Review: Five lessons from uplift modeling (Nov 2025)</a></li>
+      <li><a href="https://www.amplitude.com/blog/7-percent-retention-rule">Amplitude: The 7% retention rule (Sep 2025)</a></li>
+      <li><a href="https://braze.com/docs/user_guide/audience/global_control_group">Braze Docs: Global control group</a></li>
+      <li><a href="https://confidence.spotify.com/rfp/rfp-clustered-randomization">Spotify Confidence: Clustered randomization</a></li>
+      <li><a href="https://docs.statsig.com/stats-engine/methodologies/cuped">Statsig Docs: CUPED</a></li>
+      <li><a href="https://www.mediapost.com/publications/article/404066/opt-out-spike-why-email-unsubscribes-rose-in-2024.html">MediaPost: Why email unsubscribes rose in 2024</a></li>
+      <li><a href="https://support.iterable.com/hc/en-us/articles/28145709731348-Frequency-Optimization">Iterable Support: Frequency decisioning</a></li>
+      <li><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic: Building effective agents (Dec 2024)</a></li>
+      <li><a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">Gartner: Over 40% of agentic AI projects canceled by 2027 (Jun 2025)</a></li>
+    </ol>
+    <p class="note" style="margin-top:12px">Report names, goals, cadences and all chart values on this page are made-up examples to show the idea. They are not your data.</p>
   </div>
 </section>
 
 <footer class="band">
   <div class="wrap">
-    <p><b>Daniel Bowker</b>: TAM and onboarding work on Gainsight for the last five years. Thank you for the conversation. I'd be glad to go through any of this in more detail.</p>
+    <p><b>Daniel Bowker</b>. This was a personal exercise to think through the problem we discussed. I have no inside knowledge of your systems, so anything here would need to be checked with Chris and the team. Thank you for the conversation.</p>
   </div>
 </footer>
 
+<script>
+{
+  const dots=(id,email,help)=>{const el=document.getElementById(id);el.innerHTML=Array.from({length:30},(_,i)=>`<i class="${email.includes(i)?'e':help.includes(i)?'a':''}"></i>`).join('');};
+  dots('d1',[2],[]);
+  dots('d2',[1,8,15,22],[]);
+  dots('d3',[3,17],[6,10,20,25]);
+  const s=document.getElementById('hubsvg'),box=document.getElementById('hub');
+  const css=getComputedStyle(document.documentElement);
+  const draw=()=>{
+    const W=box.clientWidth,H=box.clientHeight,cx=W/2,cy=H/2-14;
+    const names=['Onboarding','Connectors','AI adoption','Risk'];
+    const rx=Math.min(W*0.36,230),ry=H*0.33;
+    const pos=[[cx-rx,cy-ry],[cx+rx,cy-ry],[cx-rx,cy+ry],[cx+rx,cy+ry]];
+    const bw=Math.min(112,W*0.3);
+    let h='';
+    pos.forEach(([x,y])=>{h+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--green2)" stroke-width="3"/>`;});
+    h+=`<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${H-18}" stroke="#ff6f59" stroke-width="3" stroke-dasharray="5 4"/>`;
+    pos.forEach(([x,y],i)=>{h+=`<rect x="${x-bw/2}" y="${y-16}" width="${bw}" height="32" rx="16" fill="var(--bg)" stroke="var(--green2)" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${names[i]}</text>`;});
+    h+=`<rect x="${cx-64}" y="${cy-20}" width="128" height="40" rx="6" fill="#00463c"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#e6f5c8">Orchestrator</text>`;
+    h+=`<rect x="${cx-90}" y="${H-34}" width="180" height="30" rx="4" fill="#ff6f59"/><text x="${cx}" y="${H-14}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">JO sends · person approves</text>`;
+    s.innerHTML=h;
+  };
+  const ro=new ResizeObserver(draw);ro.observe(box);
+}
+</script>
 </body>
 </html>
