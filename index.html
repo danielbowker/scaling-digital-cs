@@ -155,7 +155,7 @@ footer b{color:#fff}
     <p class="disc"><span><b>A personal thinking exercise.</b> I have no real knowledge of your systems, data or processes. Everything here is a starting point for discussion. Before acting on any of it, check with Chris and the team.</span></p>
     <p style="font-size:14px;color:#b8d3c4">Daniel Bowker · follow-up to our conversation on December 10, 2026</p>
     <h1>Scaling adoption without CSMs: one way to think about it</h1>
-    <p class="lead">I like the idea of a brain that sits outside Gainsight. Whether it's the right fit comes down to your data: what type of data you have, where it's stored, and who can access what. I imagine that also opens a bigger conversation about data governance. Here is how I'd picture the pieces fitting together, if the data allows it.</p>
+    <p class="lead">I like the idea of a brain that sits outside Gainsight. Whether it's the right fit comes down to your data: what type of data you have, where it's stored, and who can access what. I imagine that also opens a bigger conversation about data governance. If the data allows it, here's how I'd picture the pieces fitting together.</p>
 
     <div class="sys" role="img" aria-label="Data feeds a decision layer, which sends plays to Gainsight for delivery.">
       <div class="layer"><span class="tag">1 · Data</span><h3>What's true</h3><p>Usage, core actions, MAU and MCU, AI token use, persona, support history</p></div>
@@ -183,8 +183,8 @@ footer b{color:#fff}
     </div>
     <div class="diffs">
       <div class="diff"><b>Data replaces memory</b>A CSM remembers the customer. A scaled journey only knows what the data says, so data quality sets the ceiling.</div>
-      <div class="diff"><b>Cadence becomes a rule</b>A CSM reads the room. At scale, contact cadence and timing have to be written down and checked.</div>
-      <div class="diff"><b>People step in by exception</b>Humans join only when a signal calls for it, so the hand-off points have to be designed up front.</div>
+      <div class="diff"><b>Cadence becomes a rule</b>A CSM reads the room. At scale, someone has to write the contact cadence and timing rules down and check them.</div>
+      <div class="diff"><b>People step in by exception</b>Your team joins only when a signal calls for it, so plan the hand-off points up front.</div>
     </div>
   </div>
 </section>
@@ -192,7 +192,7 @@ footer b{color:#fff}
 <section class="band tint">
   <div class="wrap">
     <h2>Three options, run as one route</h2>
-    <p>These are stages, not rivals. Each one builds on the last.</p>
+    <p>Each stage builds on the one before it.</p>
     <p class="note">Click a stage to see what's in it.</p>
     <div class="vroute">
 
@@ -234,8 +234,8 @@ footer b{color:#fff}
         <ul class="pts">
           <li>The data science team sends a daily load to Gainsight with each end user's next play, a reason and an eligibility flag</li>
           <li>JO programs read that field and deliver the play</li>
-          <li>A holdout group of accounts gets no non-essential plays, which shows the true lift</li>
-          <li>Plays that show no lift get cut, which also means fewer emails</li>
+          <li>A holdout group of accounts gets no adoption plays, so you can see the true lift</li>
+          <li>Cut plays that show no lift. That also means fewer emails</li>
         </ul>
         <div class="meta"><span class="chip">Effort: medium</span><span class="chip">Time: about a quarter</span></div>
       </div>
@@ -249,7 +249,7 @@ footer b{color:#fff}
             <div class="node"><b>JO</b>delivers the play</div>
           </div>
           <div class="split"><div style="width:90%;background:var(--green2)">Gets plays · 90%</div><div style="width:10%;background:#ff6f59" title="Holdout 10%">10%</div></div>
-          <p class="note" style="margin:6px 0 0">Accounts are split at random. Comparing the two groups shows what the plays actually add. Braze suggests a holdout of at most 10%.</p>
+          <p class="note" style="margin:6px 0 0">Accounts are split at random. Comparing the two groups shows what the plays add. Braze suggests a holdout of at most 10%.</p>
         </div>
         <div class="reports">
           <div class="rep drift"><h5><i></i>Drift and near-miss reports</h5><ul><li>Daily load late, missing or partial</li><li>Plays stale for more than 3 days</li><li>Holdout accounts that got a message by mistake</li><li>Plays with no lift over the holdout</li></ul></div>
@@ -308,7 +308,7 @@ footer b{color:#fff}
         <div class="rule"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="var(--green2)" stroke-width="3"/><path d="M12 20l6 6 11-12" stroke="var(--green2)" stroke-width="3" fill="none"/></svg><div><b>They finish a step</b>The next step goes out right after the last one is done, while it's fresh.</div></div>
         <div class="rule"><svg viewBox="0 0 40 40"><path d="M5 12l10 10 8-6 12 12" stroke="var(--green2)" stroke-width="3" fill="none"/></svg><div><b>Usage drops from their own baseline</b>A helpful nudge before the drop becomes a risk.</div></div>
         <div class="rule"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="var(--green2)" stroke-width="3"/><path d="M20 10v10l7 5" stroke="var(--green2)" stroke-width="3" fill="none"/></svg><div><b>It's their best time</b>Send when this end user usually opens email.</div></div>
-        <div class="rule"><svg viewBox="0 0 40 40"><rect x="6" y="9" width="28" height="25" rx="3" fill="none" stroke="var(--green2)" stroke-width="3"/><path d="M6 16h28M13 24h6" stroke="var(--green2)" stroke-width="3"/></svg><div><b>A milestone is coming</b>A value summary well ahead of renewal, not during it.</div></div>
+        <div class="rule"><svg viewBox="0 0 40 40"><rect x="6" y="9" width="28" height="25" rx="3" fill="none" stroke="var(--green2)" stroke-width="3"/><path d="M6 16h28M13 24h6" stroke="var(--green2)" stroke-width="3"/></svg><div><b>A milestone is coming</b>Send a value summary a few months before renewal talks start.</div></div>
         <div class="rule"><svg viewBox="0 0 40 40"><circle cx="14" cy="15" r="6" fill="none" stroke="var(--green2)" stroke-width="3"/><circle cx="27" cy="15" r="6" fill="none" stroke="var(--green2)" stroke-width="3"/><path d="M5 33c2-7 16-7 18 0M18 33c2-7 16-7 18 0" stroke="var(--green2)" stroke-width="3" fill="none"/></svg><div><b>A new user joins</b>Welcome them in their first days, when they're most open to help.</div></div>
       </div>
     </div>
@@ -346,12 +346,12 @@ footer b{color:#fff}
 <section class="band">
   <div class="wrap">
     <h2>Option B's holdout: how it's picked, and how to read it</h2>
-    <p>A holdout is a small group of customers who don't get the adoption plays. Comparing them with everyone else shows what the plays really add, beyond what would have happened anyway.</p>
+    <p>A holdout is a small group of customers who don't get the adoption plays. Comparing them with everyone else shows what the plays add beyond what would have happened anyway.</p>
     <div class="two" style="margin-top:20px">
       <div>
         <h3>Step 1: pick the holdout</h3>
         <div class="steps">
-          <div class="step"><span>1</span><div><b>Pick customer accounts at random</b>About 10% of accounts, chosen by chance, not by hand. Pick whole accounts, not single end users, because end users at the same customer talk to each other and would blur the results.</div></div>
+          <div class="step"><span>1</span><div><b>Pick customer accounts at random</b>About 10% of accounts, picked at random by a script. Pick whole accounts, not single end users, because end users at the same customer talk to each other and would blur the results.</div></div>
           <div class="step"><span>2</span><div><b>Keep the essentials flowing</b>Holdout accounts still get billing, security and outage messages. They just don't get adoption plays.</div></div>
           <div class="step"><span>3</span><div><b>Keep the same group for the whole test</b>Swapping accounts in and out midway makes the comparison unfair.</div></div>
         </div>
@@ -362,8 +362,8 @@ footer b{color:#fff}
         <div class="ladder">
           <div class="rung"><b>Guardrails</b><span>Are we annoying anyone? Unsubscribes, held sends, new support tickets.</span><em>Daily</em></div>
           <div class="rung"><b>Play action</b><span>Did end users do what the play asked, such as connecting a connector?</span><em>1–2 weeks</em></div>
-          <div class="rung"><b>Core usage</b><span>Do end users keep using the key features week after week? For AI products: are they finishing real tasks with AI, not just using more tokens?</span><em>A few weeks</em></div>
-          <div class="rung lag"><b>MAU / MCU</b><span>Do more seats stay active, and doing core actions, than in the holdout?</span><em>Monthly</em></div>
+          <div class="rung"><b>Core usage</b><span>Do end users keep using the key features week after week? For AI products: are they finishing real tasks with AI? Token counts can climb without that.</span><em>A few weeks</em></div>
+          <div class="rung lag"><b>MAU / MCU</b><span>Are more seats active and doing core actions than in the holdout?</span><em>Monthly</em></div>
           <div class="rung lag"><b>Retention</b><span>Do these customers renew and grow more than the holdout?</span><em>Renewal cycle</em></div>
         </div>
         <div class="legend"><span><i style="background:var(--green2)"></i>Early signs</span><span><i style="background:#ff6f59"></i>Business results</span></div>
