@@ -57,11 +57,20 @@ a{color:var(--green2)}
 .diffs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
 .diff{border-top:3px solid var(--ink);padding-top:10px;font-size:15px}
 .diff b{font-family:"Inter Tight",sans-serif;display:block;font-size:17px;margin-bottom:4px}
-.route{position:relative;display:flex;justify-content:space-between;margin:26px 0 8px;padding:0 6px}
-.route::before{content:"";position:absolute;left:24px;right:24px;top:15px;height:8px;background:var(--green2);border-radius:4px}
-.stn{position:relative;text-align:center;font:700 14px/1.2 "Inter Tight",sans-serif;color:var(--green2);width:33%}
-.stn i{display:block;width:38px;height:38px;margin:0 auto 6px;border-radius:50%;background:var(--bg);border:8px solid var(--green2)}
-.opt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:start;padding-block:28px;border-top:1px solid var(--line)}
+.vroute{position:relative;margin-top:22px}
+.vroute::before{content:"";position:absolute;left:19px;top:30px;bottom:30px;width:6px;background:var(--green2);border-radius:3px}
+.st{position:relative}
+.sthead{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;background:none;border:0;padding:14px 0;text-align:left;color:inherit;cursor:pointer;font:inherit;min-height:44px}
+.sthead i{width:44px;height:44px;border-radius:50%;background:var(--bg);border:8px solid var(--green2);position:relative;z-index:1;transition:background .2s}
+.sthead:hover i,.sthead:focus-visible i{background:var(--lime)}
+.st.open .sthead i{background:#ff6f59}
+.sthead:focus-visible{outline:3px solid var(--green2);outline-offset:4px;border-radius:6px}
+.sthead .k{display:block;font:700 14px/1 "Inter Tight",sans-serif;color:var(--green2);margin-bottom:6px}
+.sthead .tt{display:block;font:700 clamp(19px,2.2vw,24px)/1.15 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.sthead .chev{font:700 14px/1 Inter,sans-serif;color:var(--soft);white-space:nowrap;padding:8px 12px;border:1px solid var(--line);border-radius:99px;background:var(--bg)}
+.st.open .chev{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:start;padding:6px 0 30px 60px}
+.opt[hidden]{display:none}
 .opt .stage{font:700 14px/1 "Inter Tight",sans-serif;color:var(--green2)}
 .opt h3{font-size:26px;margin:6px 0 8px}
 .pts{list-style:none;padding:0;margin:10px 0 0}
@@ -131,7 +140,7 @@ td:first-child{font-weight:600}
 footer{background:#00463c;color:#d9ead9;font-size:15px}
 footer b{color:#fff}
 @media(max-width:860px){.sys{grid-template-columns:minmax(0,1fr)}.arrow{display:none}.qs{grid-template-columns:repeat(2,minmax(0,1fr))}.opt,.two,.guard{grid-template-columns:minmax(0,1fr)}.diffs{grid-template-columns:minmax(0,1fr)}.src{columns:1}}
-@media(max-width:600px){.qs{grid-template-columns:minmax(0,1fr)}.reports{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.node:nth-child(2)::after{display:none}.bar{grid-template-columns:6.5em minmax(0,1fr) 3.6em;font-size:13px}.cadrow{grid-template-columns:minmax(0,1fr)}.rung{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:8px 6px}.stn{font-size:12px}}
+@media(max-width:600px){.qs{grid-template-columns:minmax(0,1fr)}.reports{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.node:nth-child(2)::after{display:none}.bar{grid-template-columns:6.5em minmax(0,1fr) 3.6em;font-size:13px}.cadrow{grid-template-columns:minmax(0,1fr)}.rung{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:8px 6px}.opt{padding-left:58px;grid-template-columns:minmax(0,1fr)}.sthead .chev{display:none}}
 </style>
 </head>
 <body>
@@ -179,12 +188,13 @@ footer b{color:#fff}
   <div class="wrap">
     <h2>Three options, run as one route</h2>
     <p>These are stages, not rivals. Each one builds on the last.</p>
-    <div class="route" aria-hidden="true"><div class="stn"><i></i>A · Crawl</div><div class="stn"><i></i>B · Walk</div><div class="stn"><i></i>C · Run</div></div>
+    <p class="note">Click a stage to see what's in it.</p>
+    <div class="vroute">
 
-    <div class="opt">
+    <div class="st open">
+      <button class="sthead" aria-expanded="true" aria-controls="optA"><i></i><span><span class="k">Option A · Crawl</span><span class="tt">Goals per program, measured against a baseline</span></span><span class="chev">Hide</span></button>
+    <div class="opt" id="optA">
       <div>
-        <span class="stage">Option A · Crawl</span>
-        <h3>Goals per program, measured against a baseline</h3>
         <ul class="pts">
           <li>Set one clear goal for each JO program, such as "40% connect a connector within 14 days"</li>
           <li>Capture a baseline before changes, so you can see the real difference</li>
@@ -211,10 +221,11 @@ footer b{color:#fff}
       </div>
     </div>
 
-    <div class="opt">
+    </div>
+    <div class="st">
+      <button class="sthead" aria-expanded="false" aria-controls="optB"><i></i><span><span class="k">Option B · Walk</span><span class="tt">Data science picks the next play, and a holdout proves it</span></span><span class="chev">Show</span></button>
+    <div class="opt" id="optB" hidden>
       <div>
-        <span class="stage">Option B · Walk</span>
-        <h3>Data science picks the next play, and a holdout proves it</h3>
         <ul class="pts">
           <li>The data science team sends a daily load to Gainsight with each person's next play, a reason and an eligibility flag</li>
           <li>JO programs read that field and deliver the play</li>
@@ -244,10 +255,11 @@ footer b{color:#fff}
       </div>
     </div>
 
-    <div class="opt">
+    </div>
+    <div class="st">
+      <button class="sthead" aria-expanded="false" aria-controls="optC"><i></i><span><span class="k">Option C · Run</span><span class="tt">Orchestrated agents</span></span><span class="chev">Show</span></button>
+    <div class="opt" id="optC" hidden>
       <div>
-        <span class="stage">Option C · Run</span>
-        <h3>Orchestrated agents</h3>
         <ul class="pts">
           <li>An orchestrator agent hands each scenario to a specialist agent</li>
           <li>Specialists cover onboarding, connector adoption, AI adoption and risk</li>
@@ -267,6 +279,8 @@ footer b{color:#fff}
           <div class="rep win"><h5><i></i>Success reports</h5><ul><li>Tasks completed per agent</li><li>Approval rate trending up</li><li>Results compared with Option B on the same goals</li></ul></div>
         </div>
       </div>
+    </div>
+    </div>
     </div>
   </div>
 </section>
@@ -416,6 +430,12 @@ footer b{color:#fff}
     s.innerHTML=h;
   };
   const ro=new ResizeObserver(draw);ro.observe(box);
+  const sts=[...document.querySelectorAll('.st')];
+  sts.forEach(st=>st.querySelector('.sthead').addEventListener('click',()=>{
+    const willOpen=!st.classList.contains('open');
+    sts.forEach(o=>{const on=o===st&&willOpen;o.classList.toggle('open',on);const b=o.querySelector('.sthead');b.setAttribute('aria-expanded',on);b.querySelector('.chev').textContent=on?'Hide':'Show';o.querySelector('.opt').hidden=!on;});
+    if(willOpen&&st.getBoundingClientRect().top<0)st.scrollIntoView({behavior:'smooth',block:'start'});
+  }));
 }
 </script>
 </body>
